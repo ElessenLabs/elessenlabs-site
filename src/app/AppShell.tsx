@@ -16,6 +16,10 @@ const navigation = [
     href: "/#services",
   },
   {
+    label: "Products",
+    href: "/products",
+  },
+  {
     label: "Work",
     href: "/#work",
   },

@@ -1,16 +1,16 @@
+
 "use client";
 
 import Script from "next/script";
-
 import { useConsent } from "./ConsentProvider";
 
 const GOOGLE_ANALYTICS_ID = "G-X5S5S1HR9S";
 const CLARITY_PROJECT_ID = "xlccmq9bsc";
 
 export default function AnalyticsScripts() {
-  const { consent } = useConsent();
+  const { preferences, hasConsent } = useConsent();
 
-  if (consent !== "accepted") {
+  if (!hasConsent) {
     return null;
   }
 
@@ -18,72 +18,82 @@ export default function AnalyticsScripts() {
     <>
       {/* Google Analytics */}
 
-      <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ANALYTICS_ID}`}
-        strategy="afterInteractive"
-      />
+      {preferences.analytics && (
+        <>
+          <Script
+            id="google-analytics"
+            strategy="afterInteractive"
+          >
+            {`
+              window["ga-disable-${GOOGLE_ANALYTICS_ID}"] = false;
 
-      <Script
-        id="google-analytics"
-        strategy="afterInteractive"
-      >
-        {`
-          window.dataLayer =
-            window.dataLayer || [];
+              window.dataLayer = window.dataLayer || [];
 
-          function gtag() {
-            window.dataLayer.push(arguments);
-          }
+              function gtag() {
+                window.dataLayer.push(arguments);
+              }
 
-          window.gtag = gtag;
+              window.gtag = gtag;
 
-          gtag("consent", "default", {
-            analytics_storage: "granted",
-            ad_storage: "denied"
-          });
+              gtag("consent", "default", {
+                analytics_storage: "granted",
+                ad_storage: "denied",
+                ad_user_data: "denied",
+                ad_personalization: "denied"
+              });
 
-          gtag("js", new Date());
+              gtag("js", new Date());
 
-          gtag("config", "${GOOGLE_ANALYTICS_ID}", {
-            page_title: document.title,
-            page_path: window.location.pathname,
-            anonymize_ip: true
-          });
-        `}
-      </Script>
+              gtag("config", "${GOOGLE_ANALYTICS_ID}", {
+                allow_google_signals: false,
+                allow_ad_personalization_signals: false,
+                anonymize_ip: true
+              });
+            `}
+          </Script>
+
+          <Script
+            id="google-analytics-library"
+            src={"https://www.googletagmanager.com/gtag/js?id=" + GOOGLE_ANALYTICS_ID}
+            strategy="afterInteractive"
+        />
+        </>
+      )}
 
       {/* Microsoft Clarity */}
 
-      <Script
-        id="microsoft-clarity"
-        strategy="afterInteractive"
-      >
-        {`
-          (function(c,l,a,r,i,t,y){
-            c[a]=c[a]||function(){
-              (c[a].q=c[a].q||[]).push(arguments)
-            };
+      {preferences.behavioural && (
+        <Script
+          id="microsoft-clarity"
+          strategy="afterInteractive"
+        >
+          {`
+            (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){
+                (c[a].q=c[a].q||[]).push(arguments)
+              };
 
-            t=l.createElement(r);
-            t.async=1;
-            t.src="https://www.clarity.ms/tag/"+i;
+              t=l.createElement(r);
+              t.async=1;
+              t.src="https://www.clarity.ms/tag/"+i;
 
-            y=l.getElementsByTagName(r)[0];
-            y.parentNode.insertBefore(t,y);
-          })(
-            window,
-            document,
-            "clarity",
-            "script",
-            "${CLARITY_PROJECT_ID}"
-          );
+              y=l.getElementsByTagName(r)[0];
+              y.parentNode.insertBefore(t,y);
+            })(
+              window,
+              document,
+              "clarity",
+              "script",
+              "${CLARITY_PROJECT_ID}"
+            );
 
-          window.clarity("consentv2", {
-            ad_Storage: "denied",
-            analytics_Storage: "granted"
-          });
-        `}
-      </Script>
+            window.clarity("consentv2", {
+              ad_Storage: "denied",
+              analytics_Storage: "granted"
+            });
+          `}
+        </Script>
+      )}
     </>
   );
 }
