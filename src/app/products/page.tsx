@@ -2,9 +2,41 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Products | Elessen Labs",
+  title: "White-Label Software & Marketplace Solutions",
   description:
-    "Configurable technology platforms designed to help businesses launch, operate and scale.",
+    "Launch your own branded marketplace with configurable software for web, iOS and Android. Explore modular technology solutions from Elessen Labs.",
+  alternates: {
+    canonical: "https://www.elessenlabs.com/products",
+  },
+};
+
+const marketplaceSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Elessen Labs Marketplace-as-a-Service",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web, iOS, Android",
+  url: "https://www.elessenlabs.com/products/marketplace",
+  description:
+    "Configurable white-label service marketplace software with booking, payments, provider management, messaging, verification, community and rewards capabilities.",
+  provider: {
+    "@type": "Organization",
+    name: "Elessen Labs",
+    url: "https://www.elessenlabs.com",
+  },
+  featureList: [
+    "White-label marketplace software",
+    "Web, iOS and Android deployment",
+    "Booking and scheduling",
+    "Integrated payments",
+    "Provider management",
+    "Identity verification",
+    "Messaging and communication",
+    "Community and rewards",
+    "Administration dashboard",
+    "Dedicated infrastructure",
+    "Licensed source code access",
+  ],
 };
 
 export default function ProductsPage() {

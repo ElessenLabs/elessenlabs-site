@@ -48,6 +48,8 @@ const THEME_SCRIPT = `
 `;
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.elessenlabs.com"),
+
   title: {
     default: "Elessen Labs",
     template: "%s | Elessen Labs",
@@ -55,6 +57,14 @@ export const metadata: Metadata = {
 
   description:
     "Founder-led product and service design and development consultancy. We design and build websites, apps, platforms and digital services.",
+
+  applicationName: "Elessen Labs",
+
+  openGraph: {
+    type: "website",
+    siteName: "Elessen Labs",
+    locale: "en_US",
+  },
 
   icons: {
     icon: "/favicon.ico",
@@ -64,6 +74,13 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 

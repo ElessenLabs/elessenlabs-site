@@ -55,7 +55,7 @@ export default function MarketplaceHero() {
             <span className="h-px w-10 bg-[#FE5E04]" />
 
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C94A03] dark:text-[#FF9A62]">
-              Marketplace-as-a-Service
+              White-label marketplace software
             </p>
           </div>
 
@@ -72,11 +72,11 @@ export default function MarketplaceHero() {
           </h1>
 
           <p className="mt-5 max-w-lg text-base leading-7 text-[var(--text)] sm:text-lg">
-            Launch your own service marketplace without
-            building the software from scratch. Choose your
-            platforms, customise your features and operate
-            under your own brand.
-          </p>
+            Build your own branded service marketplace for web,
+            iOS and Android without developing software from scratch.
+            Choose your platforms, customise your features and
+            launch under your own brand.
+        </p>
 
           {/* Starting price */}
 
